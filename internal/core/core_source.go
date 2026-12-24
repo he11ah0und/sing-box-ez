@@ -20,6 +20,9 @@ const MinCoreVersion = "1.12.0"
 
 // Core source modes for the core.source.mode setting.
 const (
+	// CoreSourceAuto detects a compatible system core once and then persists
+	// the resolved official/system mode.
+	CoreSourceAuto = "auto"
 	// CoreSourceOfficial downloads and manages sing-box into the data dir
 	// (the classic behavior).
 	CoreSourceOfficial = "official"

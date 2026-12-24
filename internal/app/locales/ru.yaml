@@ -237,6 +237,7 @@ settings:
     source:
       mode:
         label: Источник ядра
+        auto: Автоматически
         official: Управляемая загрузка
         system: Системный sing-box
         custom: Свой бинарник

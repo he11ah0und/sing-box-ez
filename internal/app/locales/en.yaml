@@ -237,6 +237,7 @@ settings:
     source:
       mode:
         label: Core source
+        auto: Automatic
         official: Managed download
         system: System-wide sing-box
         custom: Custom binary

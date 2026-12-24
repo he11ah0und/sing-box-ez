@@ -205,6 +205,16 @@ func (c *AppConfig) Save() error {
 	return nil
 }
 
+// SaveChanges atomically validates and persists a batch of settings.
+func (c *AppConfig) SaveChanges(changes []fwconfig.Change) error {
+	if c.Root == nil {
+		return os.ErrInvalid
+	}
+	return c.Sheet.SaveChanges(changes, func(data []byte) error {
+		return c.Root.File("config.yaml").AtomicWrite(data, 0600)
+	})
+}
+
 // GetActiveConfig returns the currently selected profile.
 func (c *AppConfig) GetActiveConfig() *ConfigRecord {
 	if c.Profiles == nil {

@@ -43,16 +43,15 @@ config:
         type: bool
         default: true
         control: switch
-    # Which sing-box binary to run: official (managed download into the data
-    # dir), system (installed on the OS), custom (user-picked path). Empty
-    # means "not chosen yet" — the app detects a compatible system core once
-    # at startup and then persists the resolved mode.
+    # Which sing-box binary to run: auto detects a compatible system core once
+    # and persists the resolved official/system mode; official uses a managed
+    # download, system an OS installation, and custom a user-picked path.
     source:
       mode:
         type: string
-        default: ""
+        default: auto
         control: select
-        options: [official, system, custom]
+        options: [auto, official, system, custom]
       custom_path:
         type: string
         default: ""

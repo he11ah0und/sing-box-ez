@@ -104,7 +104,7 @@ func New(args []string, runGUI func(*App) bool) (*App, error) {
 	// Pick the core source mode on a fresh install: a compatible system
 	// sing-box wins, otherwise the managed download. Manual "custom" is only
 	// ever chosen by the user.
-	if cfg.MustGet("core", "source", "mode").String() == "" {
+	if cfg.MustGet("core", "source", "mode").String() == core.CoreSourceAuto {
 		mode := core.DetectCoreSourceMode(cfg)
 		_ = cfg.MustGet("core", "source", "mode").Update(mode)
 		_ = cfg.Save()

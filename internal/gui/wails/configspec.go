@@ -7,6 +7,10 @@ import (
 	"runtime"
 	"slices"
 	"strings"
+
+	fwconfig "github.com/he11ah0und/config"
+
+	"sing-box-ez/internal/core"
 )
 
 // ConfigSpecEntry describes one user-visible config setting, derived from the
@@ -106,24 +110,19 @@ func (b *Bindings) SetConfigValues(values map[string]any) error {
 		visible[e.Path] = e
 	}
 	cfg := b.app.Controller.Config()
+	changes := make([]fwconfig.Change, 0, len(values))
 	for path, value := range values {
-		entry, ok := visible[path]
+		_, ok := visible[path]
 		if !ok {
 			return fmt.Errorf("config path %q is not settable", path)
 		}
-		// JSON numbers arrive as float64; int cells must store ints.
-		if entry.Type == "int" {
-			f, ok := value.(float64)
-			if !ok {
-				return fmt.Errorf("config path %q: expected number, got %T", path, value)
-			}
-			value = int(f)
+		if path == "core.source.mode" && value == core.CoreSourceAuto {
+			value = core.DetectCoreSourceMode(cfg)
+			values[path] = value
 		}
-		if err := cfg.Set(strings.Split(path, "."), value); err != nil {
-			return err
-		}
+		changes = append(changes, fwconfig.Change{Path: strings.Split(path, "."), Value: value})
 	}
-	if err := cfg.Save(); err != nil {
+	if err := cfg.SaveChanges(changes); err != nil {
 		b.toastErr(err)
 		return err
 	}

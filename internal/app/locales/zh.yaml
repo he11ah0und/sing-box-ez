@@ -237,6 +237,7 @@ settings:
     source:
       mode:
         label: 核心来源
+        auto: 自动
         official: 托管下载
         system: 系统级 sing-box
         custom: 自定义二进制文件

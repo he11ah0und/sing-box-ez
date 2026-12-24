@@ -7,8 +7,8 @@ require (
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/gogpu/systray v0.3.0
 	github.com/gorilla/websocket v1.5.3
-	github.com/he11ah0und/config v0.3.0
-	github.com/he11ah0und/localengine v0.3.2
+	github.com/he11ah0und/config v0.4.0
+	github.com/he11ah0und/localengine v0.3.3
 	github.com/he11ah0und/logger v0.1.2
 	github.com/vmihailenco/msgpack/v5 v5.4.1
 	github.com/wailsapp/wails/v3 v3.1.0
