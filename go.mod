@@ -7,7 +7,7 @@ require (
 	github.com/godbus/dbus/v5 v5.2.4
 	github.com/gogpu/systray v0.3.0
 	github.com/gorilla/websocket v1.5.3
-	github.com/he11ah0und/config v0.2.2
+	github.com/he11ah0und/config v0.3.0
 	github.com/he11ah0und/localengine v0.3.2
 	github.com/he11ah0und/logger v0.1.2
 	github.com/vmihailenco/msgpack/v5 v5.4.1
@@ -35,7 +35,7 @@ require (
 	github.com/coder/websocket v1.8.14 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
 	github.com/go-webgpu/goffi v0.6.8 // indirect
-	github.com/he11ah0und/projectspec v0.1.2
+	github.com/he11ah0und/projectspec v0.2.0
 	github.com/he11ah0und/yamltree v0.1.2 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect

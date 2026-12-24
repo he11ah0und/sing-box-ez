@@ -115,24 +115,6 @@ func ensureSubdir(root fs.Directory, name string, perm os.FileMode) (fs.Director
 	return d, nil
 }
 
-// registerSpecConfig registers the config entries declared in the project
-// spec into the Sheet, preserving declaration order. UI hints (control,
-// options, min/max) are not registered — they are frontend metadata.
-// "action" control entries carry no value and get no Sheet cell; they are
-// dispatched via the GUI's RunConfigAction binding instead.
-func registerSpecConfig(sheet *config.Sheet, entries []projectspec.ConfigEntry) {
-	for _, e := range entries {
-		if e.Control == "action" {
-			continue
-		}
-		var opts []config.Option
-		if e.Disabled {
-			opts = append(opts, config.WithDisabled(true))
-		}
-		sheet.Register(e.Path, config.Type(e.Type), e.Default, opts...)
-	}
-}
-
 func parseDataDir(args []string, extraFlags []cli.Flag, defaultFn func() string) (string, []string, *cli.Engine[*App], error) {
 	engine := cli.New[*App]()
 	engine.AddGlobalFlag(cli.Flag{
@@ -219,7 +201,7 @@ func NewApp(cfg Config) (*App, error) {
 	sheet := config.NewSheet(config.SheetOptions{})
 	sheet.SetLogger(tmpLog.Root.Allocate("config"))
 	if spec != nil && len(spec.Config) > 0 {
-		registerSpecConfig(sheet, spec.Config)
+		spec.RegisterConfig(sheet)
 	} else if cfg.RegisterConfig != nil {
 		cfg.RegisterConfig(sheet)
 	}
